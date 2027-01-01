@@ -10,8 +10,8 @@ permalink: /research/
 wide: true
 ---
 
-<div class="intro-grid">
-<div>
+<div class="intro-grid" markdown="1">
+<div markdown="1">
 
 Our vision is to develop technologies that enable the miniaturization of atom-based systems into platforms that are scalable, compact, energy-efficient, and robust to unavoidable external perturbations. By engineering reliable, high-performance quantum systems, we aim to access previously unexplored regimes and address pressing challenges in the field, enabling both fundamental scientific discovery and technological advances in quantum computing and precision metrology.
 
@@ -20,7 +20,7 @@ Our work is interdisciplinary, drawing on the fundamental physics of atom–ligh
 The technologies we develop have applications that extend beyond quantum systems to, e.g. visible and ultra-violet integrated photonics, co-packaged optics, integrated optical sources and amplifiers.
 
 </div>
-<div class="intro-figs">
+<div class="intro-figs" markdown="0">
 <img src="{{ site.baseurl }}/images/logopic/Innovation_at_nexus.png" alt="Innovation at the nexus of trapped ions, MOEMS and integrated photonics">
 <img src="{{ site.baseurl }}/images/logopic/physics_to_engineering.png" alt="From fundamental physics to engineering">
 </div>
@@ -36,7 +36,7 @@ Have a look at a video from one of the leading start-ups in trapped-ion quantum 
 
 {% for theme-item in site.data.research_themes %}
 {% if theme-item.highlight == 1 %}
-<section class="theme" id="{{ theme-item.key }}">
+<section class="theme" id="{{ theme-item.key }}" markdown="0">
 {% if theme-item.hasimage == 1 %}
 <div class="theme-img"><img src="{{ site.baseurl }}/images/themepic/{{ theme-item.image }}" alt="{{ theme-item.title | escape }}" loading="lazy"></div>
 {% endif %}

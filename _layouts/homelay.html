@@ -89,9 +89,15 @@ layout: default
   <div class="wrap">
     <h2 style="margin-top:0">Affiliations and support</h2>
     <div class="partners">
-      <img src="{{ site.baseurl }}/images/logopic/iisc_logo.png" alt="Indian Institute of Science" height="54">
-      <a class="pill" href="https://www.cense.iisc.ac.in/">Centre for Nano Science and Engineering</a>
-      <a class="pill" href="https://iqti.iisc.ac.in/">IISc Quantum Technology Initiative</a>
+      {% for partner in site.data.partners %}
+      <a class="partner" href="{{ partner.url }}" target="_blank" rel="noopener" title="{{ partner.name | escape }}">
+        {% if partner.logo and partner.logo != '' %}
+        <img src="{{ site.baseurl }}/images/partners/{{ partner.logo }}" alt="{{ partner.name | escape }}" loading="lazy">
+        {% else %}
+        <span class="partner-text">{{ partner.name }}</span>
+        {% endif %}
+      </a>
+      {% endfor %}
     </div>
     <p style="color:var(--muted); margin-top:1rem">We are grateful for the funding from the <a href="https://www.iisc.ac.in/">Indian Institute of Science</a>.</p>
   </div>

@@ -18,7 +18,7 @@ Their funding supports our work in research, education, and outreach.
 
 {% for project in site.data.project %}
 {% if project.ongoing == 1 and project.selected == 1 and project.title != 'TBA' %}
-<div class="project">
+<div class="project" markdown="1">
 
 #### {{ project.title }} ({{ project.period }})
 
@@ -28,12 +28,12 @@ Their funding supports our work in research, education, and outreach.
 
 **APIC members:** {{ project.member }}
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Popular abstract</summary>
 <div class="fold-body">{{ project.summary }}</div>
 </details>
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Selected papers</summary>
 <div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
@@ -48,18 +48,18 @@ Their funding supports our work in research, education, and outreach.
 
 {% for project in site.data.project %}
 {% if project.ongoing == 0 and project.selected == 1 and project.title != 'TBA' %}
-<div class="project">
+<div class="project" markdown="1">
 
 #### {{ project.title }} ({{ project.period }})
 
 **Call:** {{ project.category }}, *funded by the* {{ project.agency }}
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Popular abstract</summary>
 <div class="fold-body">{{ project.summary }}</div>
 </details>
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Selected papers</summary>
 <div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}

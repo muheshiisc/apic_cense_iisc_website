@@ -8,7 +8,7 @@ sitemap: false
 permalink: /allnews.html
 ---
 
-<ul class="news-list">
+<ul class="news-list" markdown="0">
 {% for article in site.data.news %}
 <li>
 <span class="news-date">{{ article.date }}</span>

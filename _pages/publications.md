@@ -18,7 +18,7 @@ wide: true
 
 {% for publi in site.data.publist %}
 {% if publi.highlight == 1 %}
-<div class="pub-feature">
+<div class="pub-feature" markdown="0">
 {% if publi.image %}<img src="{{ site.baseurl }}/images/pubpic/{{ publi.image }}" alt="" loading="lazy">{% endif %}
 <div>
 <h4>{{ publi.title }}</h4>
@@ -37,7 +37,7 @@ wide: true
 
 ### Under review
 
-<div class="publications">
+<div class="publications" markdown="0">
 
 {% bibliography -f apic_publications -q @*[published={{0}}]* %}
 
@@ -45,7 +45,7 @@ wide: true
 
 ### Published
 
-<div class="publications">
+<div class="publications" markdown="0">
 
 {%- for y in page.years %}
 <h3 class="year">{{y}}</h3>

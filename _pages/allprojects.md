@@ -12,7 +12,7 @@ permalink: /allprojects.html
 
 {% for project in site.data.project %}
 {% if project.ongoing == 1 and project.title != 'TBA' %}
-<div class="project">
+<div class="project" markdown="1">
 
 #### {{ project.title }} ({{ project.period }})
 
@@ -22,12 +22,12 @@ permalink: /allprojects.html
 
 **APIC members:** {{ project.member }}
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Popular abstract</summary>
 <div class="fold-body">{{ project.summary }}</div>
 </details>
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Selected papers</summary>
 <div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
@@ -42,7 +42,7 @@ permalink: /allprojects.html
 
 {% for project in site.data.project %}
 {% if project.ongoing == 0 and project.title != 'TBA' %}
-<div class="project">
+<div class="project" markdown="1">
 
 #### {{ project.title }} ({{ project.period }})
 
@@ -50,12 +50,12 @@ permalink: /allprojects.html
 
 **Awarded to:** {{ project.lead }}
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Popular abstract</summary>
 <div class="fold-body">{{ project.summary }}</div>
 </details>
 
-<details class="fold">
+<details class="fold" markdown="0">
 <summary>Selected papers</summary>
 <div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}

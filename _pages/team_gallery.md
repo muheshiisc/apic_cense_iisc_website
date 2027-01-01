@@ -7,7 +7,7 @@ sitemap: false
 permalink: /team_gallery/
 ---
 
-<div class="soon">Photos coming soon.</div>
+<div class="soon" markdown="0">Photos coming soon.</div>
 
 <!--
 To add photos: put the image files in images/grouppic/ and list them here, e.g.

@@ -7,7 +7,7 @@ sitemap: false
 permalink: /research_gallery/
 ---
 
-<div class="soon">Photos coming soon.</div>
+<div class="soon" markdown="0">Photos coming soon.</div>
 
 <!--
 To add photos: put the image files in images/researchpic/ and list them here, e.g.
