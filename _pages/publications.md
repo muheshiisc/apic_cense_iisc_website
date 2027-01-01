@@ -37,7 +37,7 @@ wide: true
 
 ### Under review
 
-<div class="publications" markdown="0">
+<div class="publications" data-empty="Nothing listed yet." markdown="0">
 
 {% bibliography -f apic_publications -q @*[published={{0}}]* %}
 
@@ -45,7 +45,7 @@ wide: true
 
 ### Published
 
-<div class="publications" markdown="0">
+<div class="publications" data-empty="Nothing listed yet." markdown="0">
 
 {%- for y in page.years %}
 <h3 class="year">{{y}}</h3>

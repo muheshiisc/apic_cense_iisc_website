@@ -29,7 +29,7 @@ permalink: /allprojects.html
 
 <details class="fold" markdown="0">
 <summary>Selected papers</summary>
-<div class="fold-body publications">
+<div class="fold-body publications" data-empty="Papers will be listed here once available.">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
 </div>
 </details>
@@ -57,7 +57,7 @@ permalink: /allprojects.html
 
 <details class="fold" markdown="0">
 <summary>Selected papers</summary>
-<div class="fold-body publications">
+<div class="fold-body publications" data-empty="Papers will be listed here once available.">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
 </div>
 </details>

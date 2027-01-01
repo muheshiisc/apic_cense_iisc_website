@@ -364,3 +364,7 @@ details.fold > .fold-body { padding: .2rem 1rem 1rem; font-size: .95rem; }
 .intro-figs { display: grid; gap: 1rem; position: sticky; top: 90px; }
 .intro-figs img { width: 100%; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
 @media (max-width: 800px) { .intro-grid { grid-template-columns: 1fr; } .intro-figs { position: static; grid-template-columns: 1fr 1fr; } }
+
+/* Friendly note when a publication list has no entries yet */
+.publications:not(:has(li))::after { content: attr(data-empty); display: block; color: var(--muted); font-style: italic; padding: .4rem 0; }
+.publications:not([data-empty]):not(:has(li))::after { content: none; }

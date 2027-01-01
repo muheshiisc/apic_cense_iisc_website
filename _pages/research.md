@@ -46,7 +46,7 @@ Have a look at a video from one of the leading start-ups in trapped-ion quantum 
 {% if theme-item.authors %}<p>Team members: <em>{{ theme-item.authors }}</em></p>{% endif %}
 <details class="fold">
 <summary>Selected papers</summary>
-<div class="fold-body publications">
+<div class="fold-body publications" data-empty="Papers will be listed here once available.">
 {%- for y in page.tags %}
 {%- if y == theme-item.tag -%}
 {% bibliography -f apic_publications -q @*[tag={{y}}]* %}
