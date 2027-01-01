@@ -1,14 +1,16 @@
 ---
-title: "Atomic Photonic Integrated Circuits Laboratory - Vacancies"
+title: "Openings - Atomic Photonic Integrated Circuits Laboratory"
+heading: "Join the lab"
+kicker: "Openings"
 layout: textlay
 excerpt: "Openings"
 sitemap: false
 permalink: /openings
 ---
-#### _"Coming together is the beginning. Keeping together is progress. Working together is success."_
+> "Coming together is the beginning. Keeping together is progress. Working together is success."
 
 
-# Open positions
+## Open positions
 [//]: # (At the moment, we do not have any open positions.)
 
 <!--
@@ -58,6 +60,6 @@ We can also host motivated students under the CeNSE research experience program.
 
 <!--
 <figure>
-  <img src="{{ site.url }}{{ site.baseurl }}/images/picpic/Gallery/Lab Team image.png" width="40%">
+  <img src="{{ site.baseurl }}/images/picpic/Gallery/Lab Team image.png" width="40%">
 </figure>
 -->

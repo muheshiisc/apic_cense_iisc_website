@@ -1,16 +1,18 @@
 ---
-title: "News"
+title: "News - Atomic Photonic Integrated Circuits Laboratory"
+heading: "News"
+kicker: "News"
 layout: textlay
-excerpt: "Atomic Photonic Integrated Circuits Laboratory at IISc."
+excerpt: "News from the Atomic Photonic Integrated Circuits Laboratory at IISc."
 sitemap: false
 permalink: /allnews.html
 ---
 
-# News
-
+<ul class="news-list">
 {% for article in site.data.news %}
-{{ article.date }}
-{{ article.headline | markdownify}}
-<br/>
-
+<li>
+<span class="news-date">{{ article.date }}</span>
+{{ article.headline | markdownify }}
+</li>
 {% endfor %}
+</ul>

@@ -1,7 +1,96 @@
 ---
 layout: default
 ---
-<div id="team" class="col-sm-12">
-  {{ content }}
+<div class="wrap page-head">
+  <p class="kicker">People</p>
+  <h1>{{ page.heading | default: "Group members" }}</h1>
 </div>
 
+<div class="wrap page-body">
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% comment %} ---- Principal investigator ---- {% endcomment %}
+  {% if site.data.pi_members and site.data.pi_members.size > 0 %}
+  <h2>Principal Investigator</h2>
+  {% for member in site.data.pi_members %}
+  <div class="person">
+    <img src="{{ site.baseurl }}/images/teampic/{{ member.photo | default: 'bio-photo.jpg' }}" alt="Photo of {{ member.name | escape }}" width="132" height="132" loading="lazy">
+    <div>
+      <h4>{{ member.name }}</h4>
+      <p class="role">{{ member.info }}</p>
+      <p>{{ member.short_bio }}</p>
+      <div class="btn-row">
+        {% if member.email %}<a class="btn btn-outline" href="mailto:{{ member.email }}">Email</a>{% endif %}
+        {% if member.website %}<a class="btn btn-outline" href="{{ member.website }}">Personal website</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% comment %} ---- PhD students and postdocs ---- {% endcomment %}
+  <h2>PhD students and postdocs</h2>
+  {% if site.data.team_members and site.data.team_members.size > 0 %}
+  {% for member in site.data.team_members %}
+  <div class="person">
+    <img src="{{ site.baseurl }}/images/teampic/{{ member.photo | default: 'bio-photo.jpg' }}" alt="Photo of {{ member.name | escape }}" width="132" height="132" loading="lazy">
+    <div>
+      <h4>{{ member.name }}</h4>
+      <p class="role">{{ member.info }}</p>
+      <p>{{ member.short_bio }}</p>
+      <div class="btn-row">
+        {% if member.website %}<a class="btn btn-outline" href="{{ member.website }}">Personal website</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p class="empty-note">The group is just getting started &mdash; <a href="{{ site.baseurl }}/openings">we are recruiting</a>.</p>
+  {% endif %}
+
+  {% comment %} ---- Project associates (only shown when there are entries) ---- {% endcomment %}
+  {% if site.data.pa_members and site.data.pa_members.size > 0 %}
+  <h2>Project associates</h2>
+  {% for member in site.data.pa_members %}
+  <div class="person">
+    <img src="{{ site.baseurl }}/images/teampic/{{ member.photo | default: 'bio-photo.jpg' }}" alt="Photo of {{ member.name | escape }}" width="132" height="132" loading="lazy">
+    <div>
+      <h4>{{ member.name }}</h4>
+      <p class="role">{{ member.info }}</p>
+      <p>{{ member.short_bio }}</p>
+      <div class="btn-row">
+        {% if member.website %}<a class="btn btn-outline" href="{{ member.website }}">Personal website</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% comment %} ---- Master's and bachelor's students (only shown when there are entries) ---- {% endcomment %}
+  {% if site.data.students and site.data.students.size > 0 %}
+  <h2>Master's and bachelor's students</h2>
+  <div class="grid">
+    {% for member in site.data.students %}
+    <div class="mini-person">
+      <h4>{{ member.name }}</h4>
+      <p>{{ member.info }}{% if member.education1 %}<br>{{ member.education1 }}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% comment %} ---- Alumni (only shown when there are entries) ---- {% endcomment %}
+  {% if site.data.alumni_members and site.data.alumni_members.size > 0 %}
+  <h2>Alumni</h2>
+  <div class="grid">
+    {% for member in site.data.alumni_members %}
+    <div class="mini-person">
+      <h4>{% if member.website %}<a href="{{ member.website }}">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}</h4>
+      <p>{{ member.position }}{% if member.duration %}, {{ member.duration }}{% endif %}{% if member.info_current %}<br>Now: {{ member.info_current }}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

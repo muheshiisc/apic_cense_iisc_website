@@ -1,29 +1,98 @@
 ---
 layout: default
 ---
+<section class="hero">
+  <!-- Decorative background: light beams converging on an atom above a chip -->
+  <svg class="hero-art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="beamC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity="0"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="beamO" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f59e42" stop-opacity="0"/><stop offset="1" stop-color="#f59e42" stop-opacity=".95"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g fill="none" stroke="#2c6b78" stroke-opacity=".5" stroke-width="1.2">
+      <path d="M0 410h260l40-40h180l30 30h120"/>
+      <path d="M0 450h200l50-50h120"/>
+      <path d="M1200 410H940l-40-40H760l-30 30H620"/>
+      <path d="M1200 450h-170l-50-50H860"/>
+      <path d="M520 520v-60l30-30v-40M680 520v-60l-30-30v-40"/>
+    </g>
+    <g fill="#2c6b78" fill-opacity=".7"><circle cx="260" cy="410" r="3"/><circle cx="940" cy="410" r="3"/><circle cx="200" cy="450" r="3"/><circle cx="1030" cy="450" r="3"/></g>
+    <path d="M40 120L930 262" stroke="url(#beamC)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M1180 120L930 262" stroke="url(#beamO)" stroke-width="3" stroke-linecap="round"/>
+  </svg>
 
-<div class="row">
-
-  <div id="homeid" class="col-sm-8">
-
-    <!-- Header block -->
-    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-
-      <img src="{{ site.url }}{{ site.baseurl }}/images/logopic/favicon.png"
-           height="120"
-           alt="logo" />
-
-      <h1 style="margin: 0;">Welcome to our website!</h1>
-
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">CeNSE &middot; Indian Institute of Science</p>
+      <h1>{{ page.hero_title | default: "Atomic Photonic Integrated Circuits Laboratory" }}</h1>
+      {% if page.tagline %}<p class="lead">{{ page.tagline }}</p>{% endif %}
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.baseurl }}/research/">Explore our research</a>
+        <a class="btn btn-ghost" href="{{ site.baseurl }}/openings">Join the lab</a>
+      </div>
     </div>
-
-    <!-- Page content -->
-    {{ content }}
-
+    <img class="emblem" src="{{ site.baseurl }}/images/logopic/emblem.png" alt="APIC Lab emblem: an atom between two light beams above a photonic chip" width="340" height="340">
   </div>
+</section>
 
-  <div id="newsid" class="col-sm-4">
-    {% include news.html %}
+<section class="section">
+  <div class="wrap">
+    <div class="prose home-cols">
+      {{ content }}
+    </div>
   </div>
+</section>
 
-</div>
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research themes</h2>
+      <a href="{{ site.baseurl }}/research/">All research &rarr;</a>
+    </div>
+    <div class="grid">
+      {% for t in site.data.research_themes %}
+      {% if t.highlight == 1 %}
+      <article class="card">
+        {% if t.hasimage == 1 %}
+        <div class="card-img contain"><img src="{{ site.baseurl }}/images/themepic/{{ t.image }}" alt="{{ t.title | escape }}" loading="lazy"></div>
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.description | strip | truncatewords: 38 }}</p>
+          <a class="more" href="{{ site.baseurl }}/research/#{{ t.key }}">Read more &rarr;</a>
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <div class="section-head">
+        <h2>News</h2>
+        <a href="{{ site.baseurl }}/allnews.html">All news &rarr;</a>
+      </div>
+      {% include news.html %}
+    </div>
+    <aside class="panel join">
+      <h3>Join the group</h3>
+      <p>We are looking for driven PhD students, postdocs, and Masters and undergraduate students interested in atom-based quantum technologies, integrated photonics and microsystems.</p>
+      <p><a class="btn btn-primary" href="{{ site.baseurl }}/openings">See how to apply</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <h2 style="margin-top:0">Affiliations and support</h2>
+    <div class="partners">
+      <img src="{{ site.baseurl }}/images/logopic/iisc_logo.png" alt="Indian Institute of Science" height="54">
+      <a class="pill" href="https://www.cense.iisc.ac.in/">Centre for Nano Science and Engineering</a>
+      <a class="pill" href="https://iqti.iisc.ac.in/">IISc Quantum Technology Initiative</a>
+    </div>
+    <p style="color:var(--muted); margin-top:1rem">We are grateful for the funding from the <a href="https://www.iisc.ac.in/">Indian Institute of Science</a>.</p>
+  </div>
+</section>

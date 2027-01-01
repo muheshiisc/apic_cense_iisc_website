@@ -1,102 +1,73 @@
 ---
-title: "Atomic Photonic Integrated Circuits Laboratory - Projects"
+title: "Projects - Atomic Photonic Integrated Circuits Laboratory"
+heading: "Projects and funding"
+kicker: "Research"
 layout: textlay
-excerpt: "Atomic Photonic Integrated Circuits Laboratory -- Projects."
+excerpt: "Projects of the Atomic Photonic Integrated Circuits Laboratory."
 sitemap: false
 permalink: /projects/
 ---
 
-# Our Funding
 We are grateful to the following organizations that generously fund our activities:
-- [Indian Institute of Science](https://www.iisc.ac.in/),
 
-
-
-<div class="row">
-
-<div class="col-sm-2 clearfix vcenter">
-<img src="{{ site.url }}{{ site.baseurl }}/images/logopic/iisc_logo.png" style="width: 125px">
-
-</div>
+- [Indian Institute of Science](https://www.iisc.ac.in/)
 
 Their funding supports our work in research, education, and outreach.
 
-### Selected ongoing projects
+## Selected ongoing projects
 
 {% for project in site.data.project %}
+{% if project.ongoing == 1 and project.selected == 1 and project.title != 'TBA' %}
+<div class="project">
 
-{% if project.ongoing == 1 and project.selected == 1 %}
-<div class="row">
-<div class="well">
+#### {{ project.title }} ({{ project.period }})
 
-#### {{ project.title }} ({{ project.period}})
+**Call:** {{ project.category }}, *funded by the* {{ project.agency }}
 
-**Call:** {{project.category}}, *funded by the* {{ project.agency}}
+**Collaborators:** {{ project.collaborator }}
 
-**Collaborators:** {{project.collaborator}}
+**APIC members:** {{ project.member }}
 
-**APIC Members:** {{project.member}}
+<details class="fold">
+<summary>Popular abstract</summary>
+<div class="fold-body">{{ project.summary }}</div>
+</details>
 
-<div class="btn-group">
-  <a class="btn-abstract" data-toggle="collapse" href="#{{project.key}}-abs">**Popular Abstract**</a>
-  <a class="btn-papers" data-toggle="collapse" href="#{{project.key}}-bib">**Selected papers**</a>
-</div>
-
-
-<div class="collapse" id="{{project.key}}-abs"><div class="well-abs">
-{{ project.summary }}
-</div></div>
-
-<div class="collapse" id="{{project.key}}-bib"><div class="well-abs"><div class="publications">
+<details class="fold">
+<summary>Selected papers</summary>
+<div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
-</div></div></div>
-
+</div>
+</details>
 
 </div>
-</div>
-
 {% endif %}
-
 {% endfor %}
 
-
-### Selected past projects
+## Selected past projects
 
 {% for project in site.data.project %}
+{% if project.ongoing == 0 and project.selected == 1 and project.title != 'TBA' %}
+<div class="project">
 
-{% if project.ongoing == 0 and project.selected == 1 %}
-<div class="row">
-<div class="well">
+#### {{ project.title }} ({{ project.period }})
 
-#### {{ project.title }} ({{ project.period}})
+**Call:** {{ project.category }}, *funded by the* {{ project.agency }}
 
-**Call:** {{project.category}}, *funded by the* {{ project.agency}}
+<details class="fold">
+<summary>Popular abstract</summary>
+<div class="fold-body">{{ project.summary }}</div>
+</details>
 
-**Awarded to:** {{project.lead}}
-
-**APIC Members:** {{project.member}}
-
-<div class="btn-group">
-  <a class="btn-abstract" data-toggle="collapse" href="#{{project.key}}-abs">**Popular Abstract**</a>
-  <a class="btn-papers" data-toggle="collapse" href="#{{project.key}}-bib">**Selected papers**</a>
-</div>
-
-
-<div class="collapse" id="{{project.key}}-abs"><div class="well-abs">
-{{ project.summary }}
-</div></div>
-
-<div class="collapse" id="{{project.key}}-bib"><div class="well-abs"><div class="publications">
+<details class="fold">
+<summary>Selected papers</summary>
+<div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
-</div></div></div>
-
+</div>
+</details>
 
 </div>
-</div>
-
 {% endif %}
-
 {% endfor %}
 
-
-<h4><a href="{{ site.url }}{{ site.baseurl }}/allprojects.html">... see all Projects</a></h4>
+All projects, including those not listed here, are on the [full project list]({{ site.baseurl }}/allprojects.html).

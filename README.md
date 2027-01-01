@@ -1,4 +1,5 @@
 # Atomic Photonic Integrated Circuits Laboratory
 
-This is the website of our research group at IISc.
+Website of the APIC Lab at CeNSE, Indian Institute of Science: https://arroygit.github.io/apic_cense_iisc_website/
 
+Built with Jekyll. See `_pages/aboutwebsite.md` (or the "About this website" page) for how to update content.

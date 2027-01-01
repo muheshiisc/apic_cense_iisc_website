@@ -1,90 +1,55 @@
 ---
-title: "Atomic Photonic Integrated Circuits Laboratory - Publications"
+title: "Publications - Atomic Photonic Integrated Circuits Laboratory"
+heading: "Publications"
+kicker: "Research"
 layout: gridlay
-excerpt: "Atomic Photonic Integrated Circuits Laboratory -- Publications."
+excerpt: "Publications of the Atomic Photonic Integrated Circuits Laboratory at IISc."
 sitemap: false
 years: [2026]
 permalink: /publications/
+wide: true
 ---
-<!-- _pages/publications.md -->
 
-# Publications
+{% assign has_highlights = false %}
+{% for publi in site.data.publist %}{% if publi.highlight == 1 %}{% assign has_highlights = true %}{% endif %}{% endfor %}
 
+{% if has_highlights %}
+## Group highlights
 
-## Group Highlights
-
-(For a full list of publications, see [below](#list-of-publications))
-
-
-{% assign number_printed = 0 %}
 {% for publi in site.data.publist %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
 {% if publi.highlight == 1 %}
-
-{% if even_odd == 0 %}
-<div class="row">
-{% endif %}
-
-{% if publi.long == 1 %}
-<div class="col-sm-12 clearfix">
- <div class="well">
-  <pubtit>{{ publi.title }}</pubtit>
-  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ publi.image }}" class="img-responsive" width="20%" style="float: left" />
-  <p>{{ publi.description }}</p>
-  <p><em>{{ publi.authors }}</em></p>
-  <p><strong><a href="{{ publi.link.url }}">{{ publi.link.display }}</a></strong></p>
-  <p class="text-danger"><strong> {{ publi.news1 }}</strong></p>
-  <p> {{ publi.news2 }}</p>
- </div>
+<div class="pub-feature">
+{% if publi.image %}<img src="{{ site.baseurl }}/images/pubpic/{{ publi.image }}" alt="" loading="lazy">{% endif %}
+<div>
+<h4>{{ publi.title }}</h4>
+<p>{{ publi.description }}</p>
+<p><em>{{ publi.authors }}</em></p>
+{% if publi.link.url %}<p><a href="{{ publi.link.url }}">{{ publi.link.display }}</a></p>{% endif %}
+{% if publi.news1 %}<p><strong>{{ publi.news1 }}</strong></p>{% endif %}
+{% if publi.news2 %}<p>{{ publi.news2 }}</p>{% endif %}
 </div>
-{% else %}
-<div class="col-sm-12 clearfix">
- <div class="well">
-  <pubtit>{{ publi.title }}</pubtit>
-  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ publi.image }}" class="img-responsive" width="40%" style="float: left" />
-  <p>{{ publi.description }}</p>
-  <p><em>{{ publi.authors }}</em></p>
-  <p><strong><a href="{{ publi.link.url }}">{{ publi.link.display }}</a></strong></p>
-  <p class="text-danger"><strong> {{ publi.news1 }}</strong></p>
-  <p> {{ publi.news2 }}</p>
- </div>
 </div>
-
-{% assign number_printed = number_printed | plus: 1 %}
-
-{% if even_odd == 1 %}
-</div>
-{% endif %}
-
-{% endif %}
-
 {% endif %}
 {% endfor %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
-{% if even_odd == 1 %}
-</div>
 {% endif %}
 
-<p> &nbsp; </p>
+## List of publications
 
+### Under review
 
-## List of Publications
-
-### Under Review
 <div class="publications">
-  
+
 {% bibliography -f apic_publications -q @*[published={{0}}]* %}
 
 </div>
 
 ### Published
+
 <div class="publications">
 
 {%- for y in page.years %}
-  <h3 class="year">{{y}}</h3>
-  {% bibliography -f apic_publications -q @*[year={{y}}]* %}
+<h3 class="year">{{y}}</h3>
+{% bibliography -f apic_publications -q @*[year={{y}}]* %}
 {% endfor %}
 
 </div>

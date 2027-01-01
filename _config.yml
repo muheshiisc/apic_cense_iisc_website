@@ -7,11 +7,14 @@
 
 # Site settings
 title: Atomic and Photonic Integrated Circuits Laboratory @ IISc
-email: andre.teixeira@it.uu.se
+email: arroy@iisc.ac.in
 description: > # this means to ignore newlines until "baseurl:"
   Website of the Atomic and Photonic Integrated Circuits Laboratory.
-baseurl: ""
-url: "https://arroygit.github.io/apic_cense_iisc_website/"
+baseurl: "/apic_cense_iisc_website"
+# Web address of the site. For the current GitHub Pages address:
+#   url: "https://arroygit.github.io"   and   baseurl: "/apic_cense_iisc_website"
+# If the site later moves to its own domain, set url to that domain and baseurl to "".
+url: "https://arroygit.github.io"
 
 include:
   - .htaccess
@@ -22,6 +25,21 @@ sass:
 
 plugins:
   - jekyll-scholar
+
+# Contact details shown in the footer. Leave a line empty ("") to hide it.
+contact:
+  email: arroy@iisc.ac.in
+  office: "SF-02, CeNSE Building"
+  lab: ""            # e.g. "Room 123" - fill in when known
+  address: "Centre for Nano Science and Engineering (CeNSE), Indian Institute of Science, CV Raman Avenue, Bangalore 560012, India"
+  maps: "https://maps.app.goo.gl/4ntUKd77sBokYiZv6"
+  directions: "https://www.iisc.ac.in/about/general-information/how-to-reach-iisc/"
+
+# Social links shown in the footer. Paste the full address of the lab's account
+# (for example https://www.linkedin.com/company/...). Leave empty to hide.
+social:
+  linkedin: ""
+  youtube: ""
 
 # Conversion
 markdown: kramdown

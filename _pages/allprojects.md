@@ -1,84 +1,67 @@
 ---
-title: "Projects"
+title: "All projects - Atomic Photonic Integrated Circuits Laboratory"
+heading: "All projects"
+kicker: "Research"
 layout: textlay
-excerpt: "Atomic Photonic Integrated Circuits Laboratory at IISc."
+excerpt: "All projects of the Atomic Photonic Integrated Circuits Laboratory at IISc."
 sitemap: false
 permalink: /allprojects.html
 ---
 
-# All projects
-
-### Ongoing projects
+## Ongoing projects
 
 {% for project in site.data.project %}
+{% if project.ongoing == 1 and project.title != 'TBA' %}
+<div class="project">
 
-{% if project.ongoing == 1 %}
-<div class="row">
-<div class="well">
+#### {{ project.title }} ({{ project.period }})
 
-#### {{ project.title }} ({{ project.period}})
+**Call:** {{ project.category }}, *funded by the* {{ project.agency }}
 
-**Call:** {{project.category}}, *funded by the* {{ project.agency}}
+**Awarded to:** {{ project.lead }}
 
-**Awarded to:** {{project.lead}}
+**APIC members:** {{ project.member }}
 
-**APIC Members:** {{project.member}}
+<details class="fold">
+<summary>Popular abstract</summary>
+<div class="fold-body">{{ project.summary }}</div>
+</details>
 
-
-<div class="btn-group">
-  <a class="btn-abstract" data-toggle="collapse" href="#{{project.key}}-abs">**Popular Abstract**</a>
-  <a class="btn-papers" data-toggle="collapse" href="#{{project.key}}-bib">**Selected papers**</a>
-</div>
-
-
-<div class="collapse" id="{{project.key}}-abs"><div class="well-abs">
-{{ project.summary }}
-</div></div>
-
-<div class="collapse" id="{{project.key}}-bib"><div class="well-abs"><div class="publications">
+<details class="fold">
+<summary>Selected papers</summary>
+<div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
-</div></div></div>
+</div>
+</details>
 
 </div>
-</div>
-
 {% endif %}
-
 {% endfor %}
 
-### Past projects
+## Past projects
 
 {% for project in site.data.project %}
+{% if project.ongoing == 0 and project.title != 'TBA' %}
+<div class="project">
 
-{% if project.ongoing == 0 %}
-<div class="row">
-<div class="well">
+#### {{ project.title }} ({{ project.period }})
 
-#### {{ project.title }} ({{ project.period}})
+**Call:** {{ project.category }}, *funded by the* {{ project.agency }}
 
-**Call:** {{project.category}}, *funded by the* {{ project.agency}}
+**Awarded to:** {{ project.lead }}
 
-**Awarded to:** {{project.lead}}
+<details class="fold">
+<summary>Popular abstract</summary>
+<div class="fold-body">{{ project.summary }}</div>
+</details>
 
-<div class="btn-group">
-  <a class="btn-abstract" data-toggle="collapse" href="#{{project.key}}-abs">**Popular Abstract**</a>
-  <a class="btn-papers" data-toggle="collapse" href="#{{project.key}}-bib">**Selected papers**</a>
-</div>
-
-
-<div class="collapse" id="{{project.key}}-abs"><div class="well-abs">
-{{ project.summary }}
-</div></div>
-
-<div class="collapse" id="{{project.key}}-bib"><div class="well-abs"><div class="publications">
+<details class="fold">
+<summary>Selected papers</summary>
+<div class="fold-body publications">
 {% bibliography -f apic_publications -q @*[grant={{project.key}} || granta={{project.key}} || grantb={{project.key}} || grantc={{project.key}}]* %}
-</div></div></div>
-
+</div>
+</details>
 
 </div>
-</div>
-<br/>
-
 {% endif %}
-
 {% endfor %}

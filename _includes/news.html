@@ -1,11 +1,8 @@
-
-<div class="well">
-<h4>News</h4>
-
-{% for article in site.data.news limit:5 %}
-<p>{{ article.date }}<br>{{ article.headline | markdownify}}<br></p>
+<ul class="news-list">
+{% for article in site.data.news limit:3 %}
+  <li>
+    <span class="news-date">{{ article.date }}</span>
+    {{ article.headline | markdownify }}
+  </li>
 {% endfor %}
-
-<h4><a href="{{ site.url }}{{ site.baseurl }}/allnews.html">... see all News</a></h4>
-
-    </div>
+</ul>
