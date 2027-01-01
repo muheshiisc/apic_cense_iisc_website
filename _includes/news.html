@@ -1,8 +1,0 @@
-<ul class="news-list">
-{% for article in site.data.news limit:3 %}
-  <li>
-    <span class="news-date">{{ article.date }}</span>
-    {{ article.headline | markdownify }}
-  </li>
-{% endfor %}
-</ul>
